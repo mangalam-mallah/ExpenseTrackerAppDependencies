@@ -26,14 +26,14 @@ services:
 
   mysql:
     image: mysql:8.3.0
-    container_name: mysql-8.3.0
+    container_name: mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: admin#123
       MYSQL_USER: mangalam
       MYSQL_PASSWORD: 123456
     ports:
-      - '3306:3306'
+      - '3307:3306'
     expose:
       - '3306'
     volumes:
@@ -93,7 +93,7 @@ services:
     environment:
       KAFKA_HOST: kafka
       KAFKA_PORT: 9092
-      OPENAI_API_KEY: xWFaoiNZMhLIlseVOYsAm3630CSWCWGc
+      OPENAI_API_KEY: ${API_KEY} 
     depends_on:
       - kafka
       - mysql
